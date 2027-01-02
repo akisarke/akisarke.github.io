@@ -3,6 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Aleksa (akisarke) from Serbia. I build small web projects and hardware.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="akisarke projects">
+<meta property="og:description" content="Aleksa (akisarke) from Serbia. I build small web projects and hardware.">
+<meta property="og:url" content="https://akisarke.xyz/projects.html">
+<meta property="og:image" content="https://img.akisarke.xyz/akisarke-avatar-1024.png">
+<meta name="twitter:card" content="summary">
 <title>akisarke@links:~/projects$</title>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='10' y='.9em' font-size='70' fill='%2339d353'>~$</text></svg>">
@@ -28,7 +35,7 @@ white-space: pre;
 .c { color: #58d8f0; }
 .y { color: #f0c040; }
 .p { color: #b48eff; }
-.m { color: #555; }
+.m { color: #8a8a8a; }
 .b { font-weight: 700; }
 .prompt::before {
 content: 'akisarke@links:~/projects$ ';
@@ -63,13 +70,13 @@ transition: transform 0.15s ease-out, background 0.15s;
 .repo-card:focus-visible, .btn:focus-visible { outline: 2px solid #58d8f0; outline-offset: 2px; }
 .repo-name { color: #58d8f0; font-weight: 700; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .repo-card:hover .repo-name, .repo-card[aria-expanded="true"] .repo-name { color: #fff; }
-.repo-meta { color: #555; font-size: 12px; flex-shrink: 0; }
+.repo-meta { color: #8a8a8a; font-size: 12px; flex-shrink: 0; }
 .repo-meta .lang { color: #f0c040; }
 .wip-badge { color: #39d353; font-weight: 700; text-decoration: underline; }
-.status-msg { color: #555; margin-top: 8px; }
+.status-msg { color: #8a8a8a; margin-top: 8px; }
 .status-msg.err { color: #ff6b6b; }
 
-#detail-hint { color: #555; padding-top: 6px; }
+#detail-hint { color: #8a8a8a; padding-top: 6px; }
 #detail { display: none; position: sticky; top: 24px; background: #0d0d0d; border: 1px solid #39d353; padding: 20px 24px; }
 #detail.open { display: block; animation: pop 0.18s ease-out; }
 @keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -80,7 +87,7 @@ transition: transform 0.15s ease-out, background 0.15s;
 @keyframes blink-caret { 0%, 100% { border-color: #39d353; } 50% { border-color: transparent; } }
 .d-body { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; margin-top: 16px; }
 .d-desc { color: #c8c8c8; overflow-wrap: anywhere; }
-.d-desc.none { color: #555; }
+.d-desc.none { color: #8a8a8a; }
 .d-topics { margin-top: 12px; color: #b48eff; }
 .d-facts { display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; align-content: start; }
 .d-facts dt { color: #58d8f0; }
@@ -88,12 +95,12 @@ transition: transform 0.15s ease-out, background 0.15s;
 .d-facts .lang { color: #f0c040; }
 .d-actions { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; }
 .btn { font: inherit; background: none; border: 0; cursor: pointer; padding: 10px 4px; min-height: 44px; color: #39d353; font-weight: 700; }
-.btn::before { content: '[ '; color: #555; font-weight: 400; }
-.btn::after { content: ' ]'; color: #555; font-weight: 400; }
+.btn::before { content: '[ '; color: #8a8a8a; font-weight: 400; }
+.btn::after { content: ' ]'; color: #8a8a8a; font-weight: 400; }
 .btn:hover { text-decoration: none; background: #39d353; color: #0d0d0d; }
 .btn.secondary { color: #58d8f0; }
 .btn.secondary:hover { background: #58d8f0; color: #0d0d0d; }
-.btn.quiet { color: #555; }
+.btn.quiet { color: #8a8a8a; }
 .btn.quiet:hover { background: none; color: #fff; }
 @media (prefers-reduced-motion: reduce) {
 .repo-card { transition: none; }
@@ -164,12 +171,16 @@ return years + (years === 1 ? ' year ago' : ' years ago');
 
 function fetchLanguages(repo) {
 return fetch(repo.languages_url)
-.then(function (res) { return res.ok ? res.json() : {}; })
+.then(function (res) {
+if (res.ok) return res.json();
+if (res.status !== 404) partial = true;
+return {};
+})
 .then(function (langObj) {
 // Sort languages by byte count
 return Object.keys(langObj).sort(function (a, b) { return langObj[b] - langObj[a]; });
 })
-.catch(function () { return repo.language ? [repo.language] : []; });
+.catch(function () { partial = true; return repo.language ? [repo.language] : []; });
 }
 
 // Matches WIP keyword in README
@@ -184,13 +195,17 @@ return new TextDecoder('utf-8').decode(bytes);
 
 function fetchIsWip(repo) {
 return fetch('https://api.github.com/repos/' + USERNAME + '/' + repo.name + '/readme')
-.then(function (res) { return res.ok ? res.json() : null; })
+.then(function (res) {
+if (res.ok) return res.json();
+if (res.status !== 404) partial = true;
+return null;
+})
 .then(function (data) {
 if (!data || !data.content) return false;
 const text = decodeBase64Utf8(data.content);
 return WIP_PATTERN.test(text);
 })
-.catch(function () { return false; });
+.catch(function () { partial = true; return false; });
 }
 
 function el(tag, cls, text) {
@@ -338,6 +353,30 @@ listEl.appendChild(card);
 });
 }
 
+// GitHub allows 60 requests an hour without login, so keep results for 6 hours
+const CACHE_KEY = 'akisarke-projects';
+const CACHE_MS = 6 * 60 * 60 * 1000;
+let partial = false;
+
+function loadCache() {
+try {
+const c = JSON.parse(localStorage.getItem(CACHE_KEY));
+return c && Array.isArray(c.repos) && Array.isArray(c.langs) && Array.isArray(c.wip) ? c : null;
+} catch (e) {
+return null;
+}
+}
+
+function saveCache(repos, langs, wip) {
+try {
+localStorage.setItem(CACHE_KEY, JSON.stringify({ time: Date.now(), repos: repos, langs: langs, wip: wip }));
+} catch (e) {}
+}
+
+const cache = loadCache();
+if (cache && Date.now() - cache.time < CACHE_MS) {
+render(cache.repos, cache.langs, cache.wip);
+} else {
 fetch('https://api.github.com/users/' + USERNAME + '/repos?per_page=100&sort=pushed')
 .then(function (res) {
 if (!res.ok) throw new Error('GitHub API returned ' + res.status);
@@ -354,14 +393,21 @@ return Promise.all([
 Promise.all(filtered.map(fetchLanguages)),
 Promise.all(filtered.map(fetchIsWip))
 ]).then(function (results) {
+if (!partial) saveCache(filtered, results[0], results[1]);
 render(filtered, results[0], results[1]);
 });
 })
 .catch(function (err) {
+// Old data beats an error message
+if (cache) {
+render(cache.repos, cache.langs, cache.wip);
+return;
+}
 statusEl.innerHTML = 'couldn\'t load projects from GitHub (' + escapeHtml(err.message) +
 '). visit <a href="https://github.com/' + USERNAME + '" target="_blank" rel="noopener" class="back-link">github.com/' + USERNAME + '</a> instead.';
 statusEl.classList.add('err');
 });
+}
 })();
 </script>
 </body>

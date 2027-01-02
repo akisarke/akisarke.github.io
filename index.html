@@ -4,7 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-adsense-account" content="ca-pub-4541006858575441">
+<meta name="description" content="Aleksa (akisarke) from Serbia. I build small web projects and hardware.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="akisarke (Aleksa)">
+<meta property="og:description" content="Aleksa (akisarke) from Serbia. I build small web projects and hardware.">
+<meta property="og:url" content="https://akisarke.xyz/">
+<meta property="og:image" content="https://img.akisarke.xyz/akisarke-avatar-1024.png">
+<meta name="twitter:card" content="summary">
 <title>akisarke@links:~$</title>
+<script>
+// Intro plays once. Returning visitors and reduced-motion users skip it.
+try {
+if (matchMedia('(prefers-reduced-motion: reduce)').matches || localStorage.getItem('akisarke-intro-seen')) {
+document.documentElement.classList.add('instant');
+}
+} catch (e) {}
+</script>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='10' y='.9em' font-size='70' fill='%2339d353'>~$</text></svg>">
 <style>
@@ -27,7 +42,7 @@ display: flex;
 align-items: center;
 justify-content: center;
 z-index: 100;
-transition: opacity 0.6s ease;
+transition: opacity 0.2s ease;
 }
 #login-screen.fade-out {
 opacity: 0;
@@ -35,7 +50,7 @@ pointer-events: none;
 }
 .login-box { width: min(480px, 90vw); }
 .login-header {
-color: #555;
+color: #8a8a8a;
 margin-bottom: 24px;
 font-size: 13px;
 }
@@ -174,7 +189,7 @@ animation: appear 0s forwards;
 .c { color: #58d8f0; }
 .y { color: #f0c040; }
 .p { color: #b48eff; }
-.m { color: #555; }
+.m { color: #8a8a8a; }
 .b { font-weight: 700; }
 .prompt::before {
 content: 'akisarke@links:~$ ';
@@ -216,7 +231,7 @@ min-height: 44px;
 line-height: 44px;
 }
 .about summary::-webkit-details-marker { display: none; }
-.about summary::after { content: ' [+]'; color: #555; }
+.about summary::after { content: ' [+]'; color: #8a8a8a; }
 .about[open] summary::after { content: ' [-]'; }
 .about summary:hover::after { color: #39d353; }
 .about summary:focus-visible { outline: 2px solid #58d8f0; outline-offset: 2px; }
@@ -233,12 +248,15 @@ body { font-size: 12px; line-height: 1.7; }
 #page-wrapper { flex-direction: column; align-items: flex-start; }
 #side-image { order: -1; width: 96px; margin: 16px 0 0 12px; }
 }
+.instant #login-screen { display: none; }
+.instant .line { opacity: 1; animation: none; }
+.instant .typed { width: auto; animation: none; border-right: 0; }
 </style>
 </head>
 <body>
 <div id="login-screen">
 <div class="login-box">
-<div class="login-header" id="login-header"></div>
+<div class="login-header">tap or press any key to skip</div>
 <div class="login-row" id="row-user">
 <span class="login-label">username: </span>
 <div class="login-display" id="disp-user"><span class="caret"></span></div>
@@ -252,51 +270,51 @@ body { font-size: 12px; line-height: 1.7; }
 </div>
 <div id="page-wrapper">
 <div id="main-content">
-<span class="line" data-delay="0.0"><span class="m">Linux links-vm 6.1.0 #1 SMP x86_64 GNU/Linux</span></span>
-<span class="line" data-delay="0.1"><span class="m">Last login: Mon Aug 17 01:27:07 2026 from 192.168.1.1</span></span>
-<span class="line" data-delay="0.2"> </span>
-<span class="line prompt" data-delay="0.3"><span class="typed" data-typed-delay="0.3" data-typed-dur="0.5">whoami</span></span>
-<span class="line" data-delay="0.4"> </span>
-<span class="line" data-delay="0.5"><span class="g b">aleksa</span></span>
-<span class="line" data-delay="0.6"> </span>
-<span class="line prompt" data-delay="0.7"><span class="typed" data-typed-delay="0.7" data-typed-dur="0.7">cat ~/.profile</span></span>
-<span class="line" data-delay="0.8"> </span>
-<span class="line" data-delay="0.9"><span class="c">username </span> akisarke <span class="m">(sarke / leksa / aki)</span></span>
-<span class="line" data-delay="1.0"><span class="c">bio1 </span> Professional retard named Aleksa.</span>
-<span class="line" data-delay="1.05"><span class="c">bio2 </span> Member of <a class="bio-link" href="https://hackclub.com" target="_blank">Hack Club</a></span>
-<span class="line" data-delay="1.1"><span class="c">location </span> Serbia 🇷🇸</span>
-<span class="line" data-delay="1.2"> </span>
-<span class="line prompt" data-delay="1.5"><span class="typed" data-typed-delay="1.5" data-typed-dur="0.7">ls -la ~/links/</span></span>
-<span class="line" data-delay="1.6"> </span>
-<span class="line" data-delay="1.7"><span class="m">total 11</span></span>
-<span class="line" data-delay="1.8"><span class="m ls-meta">drwxr-xr-x akisarke Mar 21 18:43 <span class="g">.</span></span></span>
-<span class="line" data-delay="1.9"><span class="m ls-meta">drwxr-xr-x akisarke Mar 21 18:43 <span class="g">..</span></span></span>
-<span class="line link-row" data-delay="2.0"><span class="m ls-meta">-rw-r--r-- akisarke </span><span class="p">github </span> → <a href="https://github.com/akisarke" target="_blank">github.com/akisarke</a></span>
-<span class="line link-row" data-delay="2.1"><span class="m ls-meta">-rw-r--r-- akisarke </span><span class="p">discord </span> → <a href="https://discord.com/users/akisarke" target="_blank">discord.com/users/akisarke</a></span>
-<span class="line link-row" data-delay="2.2"><span class="m ls-meta">-rw-r--r-- akisarke </span><span class="p">youtube </span> → <a href="https://youtube.com/@akisarke" target="_blank">youtube.com/@akisarke</a></span>
-<span class="line link-row" data-delay="2.3"><span class="m ls-meta">-rw-r--r-- akisarke </span><span class="p">tiktok </span> → <a href="https://tiktok.com/@akisarke" target="_blank">tiktok.com/@akisarke</a></span>
-<span class="line link-row" data-delay="2.4"><span class="m ls-meta">-rw-r--r-- akisarke </span><span class="p">instagram </span> → <a href="https://instagram.com/akisarke" target="_blank">instagram.com/akisarke</a></span>
-<span class="line link-row" data-delay="2.5"><span class="m ls-meta">-rw-r--r-- akisarke </span><span class="p">reddit </span> → <a href="https://reddit.com/u/akisarke" target="_blank">reddit.com/u/akisarke</a></span>
-<span class="line link-row" data-delay="2.6"><span class="m ls-meta">-rw-r--r-- akisarke </span><span class="p">steam </span> → <a href="https://steamcommunity.com/id/aleksaportal" target="_blank">steamcommunity.com/id/aleksaportal</a></span>
-<span class="line link-row" data-delay="2.7"><span class="m ls-meta">-rw-r--r-- akisarke </span><span class="p">email </span> → <a href="mailto:aleksa@akisarke.xyz">aleksa@akisarke.xyz</a></span>
-<span class="line link-row" data-delay="2.8"><span class="m ls-meta">-rw-r--r-- akisarke </span><span class="p">paypal </span> → <a href="https://paypal.me/akisarke" target="_blank">paypal.me/akisarke</a></span>
-<span class="line link-row" data-delay="2.9"><span class="m ls-meta">-rw-r--r-- akisarke </span><span class="p">namemc </span> → <a href="https://namemc.com/profile/AkiMc_.1" target="_blank">namemc.com/AkiMc_</a></span>
-<span class="line link-row" data-delay="3.0"><span class="m ls-meta">-rwxr-xr-x akisarke </span><span class="g">projects </span> → <a href="projects.html">projects.html</a></span>
-<span class="line" data-delay="3.1"> </span>
-<span class="line prompt" data-delay="3.2"><span class="typed" data-typed-delay="3.2" data-typed-dur="0.5">echo $tips</span></span>
-<span class="line" data-delay="3.3"> </span>
-<span class="line" data-delay="3.4"><span class="y"> click any link above to open it</span></span>
-<span class="line" data-delay="3.5"> </span>
-<span class="line" data-delay="3.6"> </span>
-<details class="line about" data-delay="3.7">
+<span class="line" data-delay="0"><span class="m">Linux links-vm 6.1.0 #1 SMP x86_64 GNU/Linux</span></span>
+<span class="line" data-delay="0.015"><span class="m">Last login: Mon Aug 17 01:27:07 2026 from 192.168.1.1</span></span>
+<span class="line" data-delay="0.03"> </span>
+<span class="line prompt" data-delay="0.045"><span class="typed" data-typed-delay="0.045" data-typed-dur="0.075">whoami</span></span>
+<span class="line" data-delay="0.06"> </span>
+<span class="line" data-delay="0.075"><span class="g b">aleksa</span></span>
+<span class="line" data-delay="0.09"> </span>
+<span class="line prompt" data-delay="0.105"><span class="typed" data-typed-delay="0.105" data-typed-dur="0.105">cat ~/.profile</span></span>
+<span class="line" data-delay="0.12"> </span>
+<span class="line" data-delay="0.135"><span class="c">username </span> akisarke <span class="m">(sarke / leksa / aki)</span></span>
+<span class="line" data-delay="0.15"><span class="c">bio1 </span> Professional retard named Aleksa.</span>
+<span class="line" data-delay="0.158"><span class="c">bio2 </span> Member of <a class="bio-link" href="https://hackclub.com" target="_blank">Hack Club</a></span>
+<span class="line" data-delay="0.165"><span class="c">location </span> Serbia 🇷🇸</span>
+<span class="line" data-delay="0.18"> </span>
+<span class="line prompt" data-delay="0.225"><span class="typed" data-typed-delay="0.225" data-typed-dur="0.105">ls -la ~/links/</span></span>
+<span class="line" data-delay="0.24"> </span>
+<span class="line" data-delay="0.255"><span class="m">total 11</span></span>
+<span class="line" data-delay="0.27"><span class="m ls-meta">drwxr-xr-x akisarke Mar 21 18:43 <span class="g">.</span></span></span>
+<span class="line" data-delay="0.285"><span class="m ls-meta">drwxr-xr-x akisarke Mar 21 18:43 <span class="g">..</span></span></span>
+<span class="line link-row" data-delay="0.3"><span class="m ls-meta">-rw-r--r-- akisarke </span><span class="p">github </span> → <a href="https://github.com/akisarke" target="_blank">github.com/akisarke</a></span>
+<span class="line link-row" data-delay="0.315"><span class="m ls-meta">-rw-r--r-- akisarke </span><span class="p">discord </span> → <a href="https://discord.com/users/akisarke" target="_blank">discord.com/users/akisarke</a></span>
+<span class="line link-row" data-delay="0.33"><span class="m ls-meta">-rw-r--r-- akisarke </span><span class="p">youtube </span> → <a href="https://youtube.com/@akisarke" target="_blank">youtube.com/@akisarke</a></span>
+<span class="line link-row" data-delay="0.345"><span class="m ls-meta">-rw-r--r-- akisarke </span><span class="p">tiktok </span> → <a href="https://tiktok.com/@akisarke" target="_blank">tiktok.com/@akisarke</a></span>
+<span class="line link-row" data-delay="0.36"><span class="m ls-meta">-rw-r--r-- akisarke </span><span class="p">instagram </span> → <a href="https://instagram.com/akisarke" target="_blank">instagram.com/akisarke</a></span>
+<span class="line link-row" data-delay="0.375"><span class="m ls-meta">-rw-r--r-- akisarke </span><span class="p">reddit </span> → <a href="https://reddit.com/u/akisarke" target="_blank">reddit.com/u/akisarke</a></span>
+<span class="line link-row" data-delay="0.39"><span class="m ls-meta">-rw-r--r-- akisarke </span><span class="p">steam </span> → <a href="https://steamcommunity.com/id/aleksaportal" target="_blank">steamcommunity.com/id/aleksaportal</a></span>
+<span class="line link-row" data-delay="0.405"><span class="m ls-meta">-rw-r--r-- akisarke </span><span class="p">email </span> → <a href="mailto:aleksa@akisarke.xyz">aleksa@akisarke.xyz</a></span>
+<span class="line link-row" data-delay="0.42"><span class="m ls-meta">-rw-r--r-- akisarke </span><span class="p">paypal </span> → <a href="https://paypal.me/akisarke" target="_blank">paypal.me/akisarke</a></span>
+<span class="line link-row" data-delay="0.435"><span class="m ls-meta">-rw-r--r-- akisarke </span><span class="p">namemc </span> → <a href="https://namemc.com/profile/AkiMc_.1" target="_blank">namemc.com/AkiMc_</a></span>
+<span class="line link-row" data-delay="0.45"><span class="m ls-meta">-rwxr-xr-x akisarke </span><span class="g">projects </span> → <a href="projects.html">projects.html</a></span>
+<span class="line" data-delay="0.465"> </span>
+<span class="line prompt" data-delay="0.48"><span class="typed" data-typed-delay="0.48" data-typed-dur="0.075">echo $tips</span></span>
+<span class="line" data-delay="0.495"> </span>
+<span class="line" data-delay="0.51"><span class="y"> click any link above to open it</span></span>
+<span class="line" data-delay="0.525"> </span>
+<span class="line" data-delay="0.54"> </span>
+<details class="line about" data-delay="0.555">
 <summary class="prompt">cat ~/about.txt</summary>
 <span class="about-row"><span class="c">about1 </span> hi im aleksa. i build small web projects and hardware</span>
 <span class="about-row"><span class="c">about2 </span> this page is my links hub. more of my work is on <a class="bio-link" href="projects.html">projects.html</a></span>
 <span class="about-row"><span class="c">featured </span> <a class="bio-link" href="https://guessit.akisarke.xyz" target="_blank">guess it!</a></span>
 <span class="about-row"><span class="c">contact </span> <a class="bio-link" href="mailto:aleksa@akisarke.xyz">aleksa@akisarke.xyz</a></span>
 </details>
-<span class="line" data-delay="3.8"> </span>
-<span class="line" data-delay="3.9"><span class="m"> </span><span class="cursor"></span></span>
+<span class="line" data-delay="0.57"> </span>
+<span class="line" data-delay="0.585"><span class="m"> </span><span class="cursor"></span></span>
 </div>
 <div id="side-image">
 <img src="https://img.akisarke.xyz/akisarke-avatar-1024.png" alt="akimc_ skin pfp">
@@ -314,7 +332,6 @@ body { font-size: 12px; line-height: 1.7; }
 const USERNAME = 'user';
 const PASSWORD = 'anonymous';
 const loginScreen = document.getElementById('login-screen');
-const loginHeader = document.getElementById('login-header');
 const rowUser = document.getElementById('row-user');
 const rowPass = document.getElementById('row-pass');
 const dispUser = document.getElementById('disp-user');
@@ -325,6 +342,7 @@ function typeInto(el, text, charDelay, isDots, onDone) {
 el.innerHTML = '';
 let i = 0;
 function next() {
+if (skipped) return;
 if (i >= text.length) {
 const c = document.createElement('span');
 c.className = 'caret';
@@ -362,38 +380,34 @@ el.classList.add('animate');
 }
 
 function transitionToMain() {
+if (skipped) return;
 loginScreen.classList.add('fade-out');
 setTimeout(function() {
 loginScreen.style.display = 'none';
-startMainAnimation();
-}, 650);
+if (!skipped) startMainAnimation();
+}, 250);
 }
 
-setTimeout(function() {
-loginHeader.innerHTML = '<span style="color:#555"> </span>';
-}, 300);
+let skipped = false;
+function skipIntro() {
+skipped = true;
+document.documentElement.classList.add('instant');
+document.removeEventListener('keydown', skipIntro);
+}
 
-setTimeout(function() {
+if (document.documentElement.classList.contains('instant')) return;
+try { localStorage.setItem('akisarke-intro-seen', '1'); } catch (e) {}
+loginScreen.addEventListener('click', skipIntro);
+document.addEventListener('keydown', skipIntro);
+
 rowUser.classList.add('visible');
-dispUser.innerHTML = '';
-typeInto(dispUser, USERNAME, 90, false, function() {
-setTimeout(function() {
+typeInto(dispUser, USERNAME, 35, false, function() {
 rowPass.classList.add('visible');
-dispPass.innerHTML = '';
-typeInto(dispPass, PASSWORD, 100, true, function() {
-setTimeout(function() {
-showStatus('Authenticating...', true);
-}, 300);
-setTimeout(function() {
+typeInto(dispPass, PASSWORD, 35, true, function() {
 showStatus('[ OK ] Login successful. Welcome, ' + USERNAME + '.', true);
-}, 1000);
-setTimeout(function() {
-transitionToMain();
-}, 2000);
+setTimeout(transitionToMain, 300);
 });
-}, 400);
 });
-}, 800);
 })();
 </script>
 <script>
