@@ -223,6 +223,7 @@ a:hover { text-decoration: underline; }
 .link-row a:hover { color: #ffffff; }
 .bio-link { color: #58d8f0; }
 .bio-link:hover { color: #ffffff; }
+.line.about { white-space: normal; }
 .about summary {
 list-style: none;
 cursor: pointer;
@@ -242,7 +243,7 @@ body { font-size: 12px; line-height: 1.7; }
 .line { white-space: pre-wrap; overflow-wrap: anywhere; }
 #main-content { padding: 18px 12px; }
 .prompt::before { content: 'aki@links:~$ '; }
-.ls-meta { display: none; }
+.link-row a { display: inline-block; padding: 12px 0; }
 .login-label { min-width: 80px; font-size: 12px; }
 .login-display { font-size: 12px; }
 #page-wrapper { flex-direction: column; align-items: flex-start; }
@@ -277,6 +278,8 @@ body { font-size: 12px; line-height: 1.7; }
 <span class="line" data-delay="0.06"> </span>
 <span class="line" data-delay="0.075"><span class="g b">aleksa</span></span>
 <span class="line" data-delay="0.09"> </span>
+<span class="line link-row" data-delay="0.09"><span class="y b">featured </span> → <a href="https://guessit.akisarke.xyz" target="_blank">guess it!</a> <span class="m">daily puzzle game</span></span>
+<span class="line" data-delay="0.09"> </span>
 <span class="line prompt" data-delay="0.105"><span class="typed" data-typed-delay="0.105" data-typed-dur="0.105">cat ~/.profile</span></span>
 <span class="line" data-delay="0.12"> </span>
 <span class="line" data-delay="0.135"><span class="c">username </span> akisarke <span class="m">(sarke / leksa / aki)</span></span>
@@ -284,22 +287,22 @@ body { font-size: 12px; line-height: 1.7; }
 <span class="line" data-delay="0.158"><span class="c">bio2 </span> Member of <a class="bio-link" href="https://hackclub.com" target="_blank">Hack Club</a></span>
 <span class="line" data-delay="0.165"><span class="c">location </span> Serbia 🇷🇸</span>
 <span class="line" data-delay="0.18"> </span>
-<span class="line prompt" data-delay="0.225"><span class="typed" data-typed-delay="0.225" data-typed-dur="0.105">ls -la ~/links/</span></span>
+<span class="line prompt" data-delay="0.225"><span class="typed" data-typed-delay="0.225" data-typed-dur="0.105">ls ~/links/</span></span>
 <span class="line" data-delay="0.24"> </span>
-<span class="line" data-delay="0.255"><span class="m">total 11</span></span>
-<span class="line" data-delay="0.27"><span class="m ls-meta">drwxr-xr-x akisarke Mar 21 18:43 <span class="g">.</span></span></span>
-<span class="line" data-delay="0.285"><span class="m ls-meta">drwxr-xr-x akisarke Mar 21 18:43 <span class="g">..</span></span></span>
-<span class="line link-row" data-delay="0.3"><span class="m ls-meta">-rw-r--r-- akisarke </span><span class="p">github </span> → <a href="https://github.com/akisarke" target="_blank">github.com/akisarke</a></span>
-<span class="line link-row" data-delay="0.315"><span class="m ls-meta">-rw-r--r-- akisarke </span><span class="p">discord </span> → <a href="https://discord.com/users/akisarke" target="_blank">discord.com/users/akisarke</a></span>
-<span class="line link-row" data-delay="0.33"><span class="m ls-meta">-rw-r--r-- akisarke </span><span class="p">youtube </span> → <a href="https://youtube.com/@akisarke" target="_blank">youtube.com/@akisarke</a></span>
-<span class="line link-row" data-delay="0.345"><span class="m ls-meta">-rw-r--r-- akisarke </span><span class="p">tiktok </span> → <a href="https://tiktok.com/@akisarke" target="_blank">tiktok.com/@akisarke</a></span>
-<span class="line link-row" data-delay="0.36"><span class="m ls-meta">-rw-r--r-- akisarke </span><span class="p">instagram </span> → <a href="https://instagram.com/akisarke" target="_blank">instagram.com/akisarke</a></span>
-<span class="line link-row" data-delay="0.375"><span class="m ls-meta">-rw-r--r-- akisarke </span><span class="p">reddit </span> → <a href="https://reddit.com/u/akisarke" target="_blank">reddit.com/u/akisarke</a></span>
-<span class="line link-row" data-delay="0.39"><span class="m ls-meta">-rw-r--r-- akisarke </span><span class="p">steam </span> → <a href="https://steamcommunity.com/id/aleksaportal" target="_blank">steamcommunity.com/id/aleksaportal</a></span>
-<span class="line link-row" data-delay="0.405"><span class="m ls-meta">-rw-r--r-- akisarke </span><span class="p">email </span> → <a href="mailto:aleksa@akisarke.xyz">aleksa@akisarke.xyz</a></span>
-<span class="line link-row" data-delay="0.42"><span class="m ls-meta">-rw-r--r-- akisarke </span><span class="p">paypal </span> → <a href="https://paypal.me/akisarke" target="_blank">paypal.me/akisarke</a></span>
-<span class="line link-row" data-delay="0.435"><span class="m ls-meta">-rw-r--r-- akisarke </span><span class="p">namemc </span> → <a href="https://namemc.com/profile/AkiMc_.1" target="_blank">namemc.com/AkiMc_</a></span>
-<span class="line link-row" data-delay="0.45"><span class="m ls-meta">-rwxr-xr-x akisarke </span><span class="g">projects </span> → <a href="projects.html">projects.html</a></span>
+<span class="line link-row" data-delay="0.3"><span class="p">github </span> → <a href="https://github.com/akisarke" target="_blank">github.com/akisarke</a></span>
+<span class="line link-row" data-delay="0.33"><span class="g">projects </span> → <a href="projects.html">projects.html</a></span>
+<span class="line link-row" data-delay="0.36"><span class="p">discord </span> → <a href="https://discord.com/users/akisarke" target="_blank">discord.com/users/akisarke</a></span>
+<span class="line link-row" data-delay="0.39"><span class="p">email </span> → <a href="mailto:aleksa@akisarke.xyz">aleksa@akisarke.xyz</a></span>
+<details class="line about" data-delay="0.42">
+<summary class="prompt">ls ~/links/more/</summary>
+<span class="about-row link-row"><span class="p">youtube </span> → <a href="https://youtube.com/@akisarke" target="_blank">youtube.com/@akisarke</a></span>
+<span class="about-row link-row"><span class="p">tiktok </span> → <a href="https://tiktok.com/@akisarke" target="_blank">tiktok.com/@akisarke</a></span>
+<span class="about-row link-row"><span class="p">instagram </span> → <a href="https://instagram.com/akisarke" target="_blank">instagram.com/akisarke</a></span>
+<span class="about-row link-row"><span class="p">reddit </span> → <a href="https://reddit.com/u/akisarke" target="_blank">reddit.com/u/akisarke</a></span>
+<span class="about-row link-row"><span class="p">steam </span> → <a href="https://steamcommunity.com/id/aleksaportal" target="_blank">steamcommunity.com/id/aleksaportal</a></span>
+<span class="about-row link-row"><span class="p">paypal </span> → <a href="https://paypal.me/akisarke" target="_blank">paypal.me/akisarke</a></span>
+<span class="about-row link-row"><span class="p">namemc </span> → <a href="https://namemc.com/profile/AkiMc_.1" target="_blank">namemc.com/AkiMc_</a></span>
+</details>
 <span class="line" data-delay="0.465"> </span>
 <span class="line prompt" data-delay="0.48"><span class="typed" data-typed-delay="0.48" data-typed-dur="0.075">echo $tips</span></span>
 <span class="line" data-delay="0.495"> </span>
